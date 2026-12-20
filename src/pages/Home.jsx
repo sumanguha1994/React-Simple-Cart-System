@@ -14,7 +14,7 @@ function Home({ onCartAdd }) {
   const [category, setCategory] = useState('সব');
 
   useEffect(() => {
-    document.title = 'আমার দোকান';
+    document.title = 'ছন্দার দোকান';
   }, []);
 
   const searchText = search.trim().toLowerCase();
