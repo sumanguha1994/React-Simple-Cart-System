@@ -1,0 +1,59 @@
+name: Amar Dokan
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  suman-react-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      #1. repo theke code neoya
+      - name: Checkout codes
+        uses: actions/checkout@v4
+
+      #2. nodejs setup kora
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      #3. nodejs installation
+      - name: Install packages
+        run: npm ci
+
+      #4. .env ba environment tairy kora
+      # - name: Setup environment
+      #   run: cp .env.example .env
+
+      #5. build & test 
+      - name: Build project
+        run: npm run build
+
+      # 6. GitHub Pages-এর জন্য dist ফোল্ডারটি রেডি করা
+      - name: Upload build folder
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: suman-react-build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
