@@ -848,3 +848,16 @@ button {
 .order-success h2 {
   color: #16a34a;
 }
+
+.footer {
+  background: #1e293b;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 20px 16px;
+  margin-top: 32px;
+  font-size: 14px;
+}
+
+.footer p {
+  margin: 0;
+}

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 
 // pages //
 import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
 import Cart from './components/Cart.jsx';
 import Home from './pages/Home.jsx';
 import ProductDetails from './pages/ProductDetails.jsx';
@@ -20,6 +21,7 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="*" element={<h2 className="page">৪০৪ — পেজ পাওয়া যায়নি</h2>} />
       </Routes>
+      <Footer />
     </>
   );
 }

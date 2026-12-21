@@ -4,12 +4,12 @@ import { useParams, Link } from 'react-router';
 import ProductCard from '../components/ProductCard.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import AddToCartBox from '../components/AddToCartBox.jsx';
+import SimilarProducts from '../components/SimilarProducts.jsx';
 
 function ProductDetails() {
     const { addToCart, getQty } = useCart();
     const { id } = useParams();
     const product = products.find((p) => p.id === Number(id));
-    const similarProducts = product ? products.filter((item) => item.category === product.category && item.id !== product.id) : [];
     const Qty = getQty(product.id);
 
     useEffect(() => {
@@ -53,16 +53,7 @@ function ProductDetails() {
                 </div>
             </div>
 
-            {similarProducts.length > 0 && (
-                <div className="similar-details-box">
-                    <p className='similar-cat-text'>similar category: {product.category}</p>
-                    <main className="product-grid">
-                        {similarProducts.map((p) => (
-                            <ProductCard key={p.id} product={p} />
-                        ))}
-                    </main>
-                </div>
-            )}
+            <SimilarProducts key={product.id} product={product} />
         </div>
     );
 }
